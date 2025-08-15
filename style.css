@@ -1,0 +1,168 @@
+/* ============ Base Theme ============ */
+:root{
+  --bg1:#232679;
+  --bg2:#8428ba;
+  --panel:#22244b;
+  --panel-2:#1a1c3c;
+  --accent:#a26be9;
+  --accent-2:#3854f6;
+  --text:#e9e9ff;
+  --muted:#9aa1ff;
+  --ok:#3ac779;
+  --warn:#e47a1f;
+  --danger:#c23b4b;
+  --shadow: 0 10px 40px #0008;
+}
+
+* { box-sizing: border-box; }
+html, body { height:100%; }
+body{
+  margin:0; padding:0 10px 60px;
+  color:var(--text);
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 20% 0%, #2f328c 0%, transparent 60%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  display:flex; flex-direction:column;
+}
+
+/* ============ Typography ============ */
+h1, h2 { text-align:center; margin:14px 0; }
+h1 { font-size: clamp(1.4rem, 2vw + 1rem, 2.2rem); }
+h2 { font-size: clamp(1.1rem, 1.2vw + .8rem, 1.6rem); }
+.small { font-size:.92em; opacity:.9 }
+.muted { opacity:.85; font-size:.95em }
+
+/* ============ Layout ============ */
+.wrap{ max-width:1100px; width:100%; margin:0 auto; }
+.card{
+  background: rgba(18,20,50,.75);
+  backdrop-filter: blur(6px);
+  border-radius:16px; padding:22px;
+  border:1px solid #ffffff14;
+  box-shadow: var(--shadow);
+}
+.grid{ display:grid; gap:12px; }
+
+/* ============ Inputs & Buttons ============ */
+.input, .select {
+  width:100%;
+  background: #171937;
+  color: var(--text);
+  border:1px solid #3a3a66;
+  padding:12px 14px; border-radius:10px; font-size:1rem;
+  outline:none;
+}
+.input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #a26be930; }
+
+.btn{
+  margin:7px; padding:10px 16px;
+  font-size:1rem; font-weight:700;
+  border:none; border-radius:12px; cursor:pointer;
+  color:#fff; background: linear-gradient(120deg, var(--accent-2), var(--accent));
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  box-shadow: 0 4px 16px #0006;
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn:active{ transform: translateY(0); }
+.btn:disabled{ opacity:.6; filter: grayscale(.7); cursor:not-allowed; transform:none; }
+
+.btn-ghost{ background:#3a3c6a; }
+.btn-warn{ background: var(--warn); }
+.btn-danger{ background: var(--danger); }
+
+.topbar{
+  display:flex; gap:10px; flex-wrap:wrap;
+  justify-content:center; align-items:center;
+}
+.pill{
+  background:#0003; padding:8px 12px; border-radius:999px; font-size:.95em;
+  border:1px solid #ffffff14; backdrop-filter: blur(4px); box-shadow:0 4px 12px #0004;
+}
+.badge{
+  display:inline-block; padding:4px 8px; background:#0005; border:1px solid #ffffff14;
+  border-radius:999px; font-size:.86em; margin-left:6px;
+}
+
+/* ============ Lobby Tags ============ */
+.list{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.tag{
+  background:#0003; padding:6px 10px; border-radius:999px;
+  border:1px solid #ffffff14;
+}
+
+/* ============ Board ============ */
+.board{
+  display:grid; gap:10px; margin:26px auto 0;
+  grid-template-columns: repeat(5, 1fr);
+  width:100%; max-width:900px;
+}
+.cat{
+  text-align:center; font-weight:700; letter-spacing:.4px;
+  color:#fff; padding:10px 0;
+  background: linear-gradient(90deg, #3346d0, #9c36db);
+  border-radius:12px 12px 0 0;
+  box-shadow: 0 2px 8px #0005;
+}
+.cell{
+  height:82px; display:flex; align-items:center; justify-content:center;
+  font-size:1.8em; font-weight:800; color:#f8f8f8;
+  background: linear-gradient(120deg, #222b73, #6e2dc7);
+  border-radius:0 0 12px 12px;
+  cursor:pointer; user-select:none;
+  transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+  box-shadow: 0 2px 6px #0003;
+}
+.cell:hover{ transform: translateY(-2px); }
+.cell.used{
+  background:#2b2d3a; color:#7a7a95;
+  cursor:not-allowed; text-decoration: line-through;
+  transform:none; opacity:.8;
+}
+
+/* ============ Scoreboard ============ */
+.scoreboard{
+  margin:20px auto 0;
+  display:grid; gap:14px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  width:100%; max-width:900px;
+}
+.score{
+  text-align:center; padding:12px 18px; border-radius:12px;
+  background: rgba(26,28,60,.85); border:1px solid #ffffff14;
+  box-shadow: 0 4px 16px #0006;
+}
+
+/* ============ Modal ============ */
+.modal{
+  position:fixed; inset:0; z-index:1000;
+  background: rgba(0,0,0,.88);
+  display:flex; align-items:center; justify-content:center;
+  padding:16px;
+}
+.box{
+  width: 520px; max-width: 100%;
+  border-radius:16px; padding:24px;
+  background: rgba(26,28,60,.9);
+  border:1px solid #ffffff14; box-shadow: var(--shadow);
+  text-align:center;
+}
+.timer{ font-size:1.2rem; margin-bottom:8px; }
+
+/* ============ Responsive Tweaks ============ */
+@media (max-width: 820px){
+  .cell{ height:68px; font-size:1.5em; }
+}
+@media (max-width: 560px){
+  .board{ gap:8px; }
+  .cell{ height:60px; font-size:1.25em; }
+  .cat{ font-size:1em; padding:8px 0; }
+  .btn{ padding:9px 14px; }
+}
+
+/* ============ Subtle Animations ============ */
+@keyframes pop {
+  from { transform: scale(.98); opacity:.8 }
+  to   { transform: scale(1);   opacity:1 }
+}
+.card, .score, .box { animation: pop .18s ease; }

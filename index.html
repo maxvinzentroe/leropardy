@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <!-- Basis-Setup -->
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Jeopardy Quiz – Live</title>
+
+    <!-- (Optional) Meta/SEO – kannst du anpassen -->
+    <meta name="description" content="Jeopardy-Quiz mit Live-Synchronisation über Firebase. Host & bis zu 4 Spieler, Lobby, Buzzer & Punkte." />
+    <meta name="theme-color" content="#232679" />
+    <meta property="og:title" content="Jeopardy Quiz – Live" />
+    <meta property="og:description" content="Host & bis zu 4 Spieler – alles in Echtzeit synchronisiert." />
+    <meta property="og:type" content="website" />
+
+    <!-- (Optional) Favicon/Icons – wenn du willst, lade deine Icons hoch und passe die Pfade an
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    -->
+
+    <!-- Stylesheet (dein komplettes Design liegt in style.css) -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- React + ReactDOM + Babel (damit JSX im Browser ohne Build funktioniert) -->
+    <!-- In Produktiv-Umgebungen könntest du auch die "production.min.js"-CDNs nehmen -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Firebase SDKs (Compat-Variante, damit es ohne Build direkt im Browser läuft) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <!-- (Optional) Preconnects für etwas schnelleren First Load -->
+    <link rel="preconnect" href="https://unpkg.com/" />
+    <link rel="preconnect" href="https://www.gstatic.com/" />
+  </head>
+
+  <body>
+    <!-- Root-Container für die React-App -->
+    <div id="root" class="wrap">
+      <!-- Optionaler Fallback, falls JS deaktiviert ist -->
+      <noscript>
+        <div style="padding:16px; background:#111; color:#fff; border-radius:12px; text-align:center; max-width:680px; margin:30px auto;">
+          <strong>JavaScript ist deaktiviert.</strong><br />
+          Dieses Jeopardy benötigt JavaScript & eine Internetverbindung (für die Firebase-Synchronisation).
+        </div>
+      </noscript>
+    </div>
+
+    <!-- WICHTIG: Fragenkatalog zuerst laden, damit app.js darauf zugreifen kann -->
+    <script src="questions.js"></script>
+
+    <!-- Haupt-App (React + Firebase + Spiellogik) -->
+    <!-- type="text/babel" erlaubt JSX im Browser; app.js enthält deine gesamte Logik -->
+    <script type="text/babel" src="app.js"></script>
+
+    <!-- (Optional) Minimaler Inline-Healthcheck – zeigt in der Konsole, ob alle Dateien geladen wurden -->
+    <script>
+      (function () {
+        const ok =
+          !!window.React &&
+          !!window.ReactDOM &&
+          !!window.firebase &&
+          typeof window.QUIZ_ROUNDS !== "undefined";
+        if (ok) {
+          console.log(
+            "%cJeopardy Live: Basis-Assets geladen.",
+            "color:#7df59b;font-weight:bold"
+          );
+        } else {
+          console.warn(
+            "Jeopardy Live: Prüfe, ob style.css, questions.js und app.js im selben Ordner wie index.html liegen."
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
